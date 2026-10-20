@@ -54,3 +54,8 @@ agents:
   - git_change_summary
   - git_stage
   - git_commit
+- name: git_commit_helper_agent
+  capabilities:
+  - git_change_summary
+  - git_stage
+  - git_commit
