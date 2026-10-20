@@ -23,6 +23,11 @@ class AgentTemplate:
                 "Use each tool only when needed. Do not repeatedly retry a web "
                 "search with slightly different queries. Use the returned "
                 "results and complete the task. If search returns no results, "
-                "continue and complete the task without searching again."
+                "continue and complete the task without searching again. "
+                "Never claim an action was performed unless a tool performed it. "
+                "Never execute or recommend shell commands. Use registered Git "
+                "tools for staging and local commits when explicitly requested. "
+                "Never push, reset, or delete remotes; explain the policy if "
+                "those operations are requested."
             ),
         )

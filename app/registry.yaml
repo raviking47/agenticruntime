@@ -5,11 +5,52 @@ tools:
 - name: write_file
   capabilities:
   - file.write
+- name: list_files
+  capabilities:
+  - file.list
+- name: git_status
+  capabilities:
+  - git.status
+- name: git_log
+  capabilities:
+  - git.log
+- name: git_last_commit
+  capabilities:
+  - git.last_commit
+- name: git_diff
+  capabilities:
+  - git.diff
+- name: git_change_summary
+  capabilities:
+  - git.change_summary
+- name: git_stage
+  capabilities:
+  - git.add
+- name: git_commit
+  capabilities:
+  - git.commit
 - name: web_search
   capabilities:
   - web.search
 agents:
+- name: file_operations_agent
+  capabilities:
+  - write_file
+  - list_files
+  - git_status
+- name: git_inspection_agent
+  capabilities:
+  - git_last_commit
+  - git_log
+  - git_change_summary
+  - git_status
+  - git_diff
 - name: research_agent
   capabilities:
   - web_search
   - write_file
+- name: git_operations_agent
+  capabilities:
+  - git_change_summary
+  - git_stage
+  - git_commit

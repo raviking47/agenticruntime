@@ -13,6 +13,13 @@ class WorkflowEngine:
         spec = await self.planner.plan(requirement)
 
         for request in spec.tool_requests:
+            if (
+                self.planner.capability_registry is not None
+                and self.planner.capability_registry.is_denied(request.capability)
+            ):
+                raise ValueError(
+                    f"Capability '{request.capability}' is denied by application policy"
+                )
             self.templates.create_tool(request)
             if request.name not in spec.tool_names:
                 spec.tool_names.append(request.name)

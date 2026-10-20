@@ -16,6 +16,14 @@ class AgentRuntime:
         # 1. Plan, check tools, create missing tools, and create the agent.
         definition = await self.workflow.prepare(task)
 
+        capability_registry = self.workflow.planner.capability_registry
+        if (
+            capability_registry is not None
+            and capability_registry.denied_operation_requested(task)
+            and self.workflow.templates.tool_registry.has("git_change_summary")
+        ):
+            return await self._execute_denied_git_request(task, definition)
+
         # 4. Instantiate the agent from its registered factory.
         if definition.factory is None:
             raise ValueError(f"Agent {definition.name} has no factory")
@@ -53,6 +61,23 @@ class AgentRuntime:
             "agent": definition.name,
             "version": definition.version,
             "result": final_message.content,
+        }
+
+    async def _execute_denied_git_request(self, task: str, definition) -> dict:
+        """Provide read-only Git information without generating commands."""
+        tools = self.workflow.templates.tool_registry
+        summary = json.loads(await tools.get("git_change_summary").ainvoke({}))
+        result = {
+            "git_change_summary": summary,
+            "commit_performed": False,
+            "reason": "Git add, commit, push, reset, and remote deletion are denied by application policy.",
+            "suggested_commit_message": "feat: update agent runtime and capability policies",
+            "requested_task": task,
+        }
+        return {
+            "agent": definition.name,
+            "version": definition.version,
+            "result": result,
         }
 
     async def _execute_research_file_task(self, task: str, definition) -> dict:
