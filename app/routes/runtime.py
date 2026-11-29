@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from app.registry import AgentRegistry
 from app.registry_store import YamlRegistry
 from app.tools.tool_registry import ToolRegistry
+from app.capability_registry import CapabilityRegistry
 
 logger = logging.getLogger(__name__)
 
@@ -20,6 +21,7 @@ def create_router(
     runtime: Any,
     agent_registry: AgentRegistry,
     registry_catalog: YamlRegistry,
+    capability_registry: CapabilityRegistry,
 ) -> APIRouter:
     router = APIRouter()
 
@@ -49,13 +51,24 @@ def create_router(
     async def registry():
         return registry_catalog.snapshot()
 
+    @router.get("/capabilities")
+    async def capabilities():
+        return capability_registry.describe()
+
     @router.post("/tasks")
     async def execute_task(request: TaskRequest):
         try:
             return await runtime.execute(request.task)
 
-        except (ValueError, KeyError) as exc:
-            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except (ValueError, KeyError, RuntimeError) as exc:
+            raise HTTPException(
+                status_code=400,
+                detail={
+                    "error": "task_not_completed",
+                    "reason": str(exc),
+                    "message": "The task was not completed because the required capability or tool is unavailable.",
+                },
+            ) from exc
 
         except Exception as exc:
             logger.exception("Task execution failed")

@@ -1,0 +1,50 @@
+applications:
+  git:
+    description: Read and inspect the local repository history and working tree.
+    allowed:
+      - git.status
+      - git.log
+      - git.last_commit
+      - git.diff
+      - git.change_summary
+      - git.add
+      - git.commit
+      - git.push
+    denied:
+      - git.reset
+      - git.delete_remote
+  file_operations:
+    description: Read, list, and write files inside the workspace files directory.
+    allowed:
+      - file.read
+      - file.list
+      - file.write
+    denied: []
+  csv:
+    description: Read, inspect, transform, and write CSV data.
+    allowed:
+      - csv.read
+      - csv.inspect
+      - csv.write
+    denied: []
+  code:
+    description: Inspect and generate source code files.
+    allowed:
+      - code.read
+      - code.generate
+      - code.write
+    denied:
+      - code.execute
+    denied_reason: Generated code must be reviewed before execution.
+  word:
+    description: Read and create document content.
+    allowed:
+      - word.read
+      - word.write
+    denied: []
+  excel:
+    description: Read and update spreadsheet data.
+    allowed:
+      - excel.read
+      - excel.write
+    denied: []

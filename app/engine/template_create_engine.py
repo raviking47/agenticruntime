@@ -96,7 +96,7 @@ class TemplateCreateEngine:
         work_key = re.sub(r"[^a-z0-9_]+", "_", spec.work_key.lower()).strip("_") or "general"
         if "web_search" in spec.tool_names:
             work_key = "research"
-        elif {"read_file", "write_file"}.intersection(spec.tool_names):
+        elif {"read_file", "write_file", "list_files"}.intersection(spec.tool_names):
             work_key = "file_operations"
         existing = self.agent_registry.get_work_agent(work_key)
         if existing is not None:
