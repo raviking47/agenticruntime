@@ -9,8 +9,8 @@ applications:
       - git.change_summary
       - git.add
       - git.commit
-    denied:
       - git.push
+    denied:
       - git.reset
       - git.delete_remote
   file_operations:

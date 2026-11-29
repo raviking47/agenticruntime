@@ -38,6 +38,11 @@ agents:
   - write_file
   - list_files
   - git_status
+- name: git_commit_helper_agent
+  capabilities:
+  - git_change_summary
+  - git_stage
+  - git_commit
 - name: git_inspection_agent
   capabilities:
   - git_last_commit
@@ -45,17 +50,12 @@ agents:
   - git_change_summary
   - git_status
   - git_diff
-- name: research_agent
-  capabilities:
-  - web_search
-  - write_file
 - name: git_operations_agent
   capabilities:
   - git_change_summary
   - git_stage
   - git_commit
-- name: git_commit_helper_agent
+- name: research_agent
   capabilities:
-  - git_change_summary
-  - git_stage
-  - git_commit
+  - web_search
+  - write_file
